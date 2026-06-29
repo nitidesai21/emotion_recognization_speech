@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Emotion Recognition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .title {
+            font-size: 30px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .upload-box {
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: #f8f9ff;
+        }
+
+        .upload-box input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5563d6;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 14px;
+            background: #f4f7ff;
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .emotion {
+            font-size: 24px;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+
+        .confidence {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #ffe5e5;
+            color: #c0392b;
+            font-size: 14px;
+        }
+
+        .filename {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            word-break: break-word;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .emotion {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="title">Speech Emotion Recognition</h1>
+        <p class="subtitle">Upload an audio file and detect the emotion from speech</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <input type="file" name="audio" accept=".wav,.mp3,.ogg,.flac,.m4a" required>
+            </div>
+            <button type="submit" class="btn">Predict Emotion</button>
+        </form>
+
+        {% if filename %}
+            <p class="filename">Uploaded file: {{ filename }}</p>
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result">
+                <h3>Prediction Result</h3>
+                <p class="emotion">{{ prediction }}</p>
+
+                {% if confidence is not none %}
+                    <p class="confidence">Confidence: {{ "%.2f"|format(confidence) }}%</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
